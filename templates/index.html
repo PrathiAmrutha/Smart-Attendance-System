@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Attendance System</title>
+</head>
+<body>
+    <div class="container">
+        <div class="account-bar">
+            <span>Signed in as {{ session.username }} (Boss)</span>
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button class="secondary-button" type="submit">Log out</button>
+            </form>
+        </div>
+        <h1>Attendance System</h1>
+        <p>Boss dashboard</p>
+        <div class="dashboard-actions">
+            <a href="{{ url_for('add_employee_page') }}"><button>Add Employee</button></a>
+            <a href="{{ url_for('checkin_page') }}"><button>Check In / Check Out</button></a>
+            <a href="{{ url_for('view_attendance') }}"><button>View Attendance</button></a>
+            <a href="{{ url_for('remove_employee_page') }}"><button>Remove Employee</button></a>
+            <a href="{{ url_for('export') }}"><button>Download Excel</button></a>
+        </div>
+    </div>
+</body>
+</html>

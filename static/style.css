@@ -1,0 +1,194 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.container{
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    width: min(680px, calc(100% - 48px));
+    box-sizing: border-box;
+}
+
+h1{
+    color: #1f2937;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+h2{
+    color: #374151;
+    margin-bottom: 20px;
+}
+
+button{
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background-color: #1d4ed8;
+    transform: scale(1.03);
+}
+
+button.secondary-button{
+    background-color: #e5e7eb;
+    color: #1f2937;
+    padding: 8px 12px;
+    margin: 0;
+    font-size: 13px;
+}
+
+button.secondary-button:hover{
+    background-color: #d1d5db;
+}
+
+input, select{
+    width: 90%;
+    padding: 12px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus{
+    border-color: #2563eb;
+    box-shadow: 0px 0px 5px rgba(37,99,235,0.3);
+}
+
+label{
+    display: block;
+    text-align: left;
+    color: #374151;
+    font-weight: 600;
+}
+
+a{
+    text-decoration: none;
+}
+
+.account-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: #4b5563;
+    font-size: 14px;
+    text-align: left;
+}
+
+.account-bar form{
+    margin: 0;
+}
+
+.account-actions{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-actions a{
+    color: #2563eb;
+}
+
+.dashboard-actions,
+.attendance-actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.dashboard-actions button{
+    min-width: 190px;
+}
+
+.flash{
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.flash.error{
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.flash.success{
+    color: #166534;
+    background: #dcfce7;
+}
+
+.employee-name{
+    padding: 12px;
+    background: #f3f4f6;
+    border-radius: 8px;
+    color: #1f2937;
+    font-weight: 600;
+}
+
+.back-link{
+    display: inline-block;
+    margin-top: 18px;
+    color: #2563eb;
+}
+
+.table-wrap{
+    overflow-x: auto;
+}
+
+table{
+    width:100%;
+    border-collapse: collapse;
+    margin-top:20px;
+}
+
+th{
+    background-color:#2563eb;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    border:1px solid #ddd;
+}
+
+tr:nth-child(even){
+    background-color:#f2f2f2;
+}
+
+@media (max-width: 520px){
+    .container{
+        padding: 24px 18px;
+    }
+
+    h1{
+        font-size: 26px;
+    }
+
+    button{
+        margin: 6px;
+    }
+}

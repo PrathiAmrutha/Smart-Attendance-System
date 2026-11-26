@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check In / Check Out</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="account-bar">
+        <span>{{ session.username }}{% if session.role == 'employee' %} - {{ session.employee_name }}{% else %} (Boss){% endif %}</span>
+        <div class="account-actions">
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button class="secondary-button" type="submit">Log out</button>
+            </form>
+        </div>
+    </div>
+    <h1>Check In / Check Out</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+    <form method="POST">
+        <p class="employee-name">{{ session.employee_name }}</p>
+        <div class="attendance-actions">
+            <button type="submit" formaction="{{ url_for('check_in') }}">Check In</button>
+            <button type="submit" formaction="{{ url_for('check_out') }}">Check Out</button>
+        </div>
+    </form>
+    {% if session.role == 'boss' %}
+        <a class="back-link" href="{{ url_for('home') }}">Back to dashboard</a>
+    {% endif %}
+</div>
+
+</body>
+</html>

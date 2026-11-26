@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Attendance Records</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="account-bar">
+        <span>Boss dashboard</span>
+        <form action="{{ url_for('logout') }}" method="POST">
+            <button class="secondary-button" type="submit">Log out</button>
+        </form>
+    </div>
+    <h1>Attendance Records</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+    <form method="POST">
+        <label for="selected_date">Attendance date</label>
+        <input id="selected_date" type="date" name="selected_date"
+               value="{{ selected_date }}" required>
+        <button type="submit">Search</button>
+    </form>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+            </tr>
+            {% for record in records %}
+                <tr>
+                    <td>{{ record[0] }}</td>
+                    <td>{{ record[1] }}</td>
+                    <td>{{ record[2] or "Not checked out" }}</td>
+                </tr>
+            {% else %}
+                {% if selected_date %}
+                    <tr><td colspan="3">No attendance records for this date.</td></tr>
+                {% endif %}
+            {% endfor %}
+        </table>
+    </div>
+    <a class="back-link" href="{{ url_for('home') }}">Back to dashboard</a>
+</div>
+
+</body>
+
+</html>

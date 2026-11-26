@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Remove Employee</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="account-bar">
+        <span>Boss dashboard</span>
+        <form action="{{ url_for('logout') }}" method="POST">
+            <button class="secondary-button" type="submit">Log out</button>
+        </form>
+    </div>
+    <h1>Remove Employee</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+    {% if employees %}
+        <form action="{{ url_for('remove_employee') }}" method="POST">
+            <label for="employee_name">Select employee to remove</label>
+            <select id="employee_name" name="employee_name" required>
+                {% for employee in employees %}
+                    <option value="{{ employee[1] }}">{{ employee[1] }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Remove Employee</button>
+        </form>
+    {% else %}
+        <p>There are no employees to remove.</p>
+    {% endif %}
+    <a class="back-link" href="{{ url_for('home') }}">Back to dashboard</a>
+</div>
+</body>
+</html>
